@@ -37,8 +37,9 @@ O sistema permite o gerenciamento de jogos, bibliotecas, avaliações e diferent
 ## 1. Clone o repositório
 
 ```bash
-git clone https://github.com/SEU-USUARIO/steam-clone.git
+git clone https://github.com/Luan-tm-01/Steam_Django.git
 ```
+
 ---
 
 ## 2. Crie um ambiente virtual
