@@ -1,0 +1,16 @@
+<div class="container" style="max-width: 400px; margin-top: 50px; text-align: center; color: white;">
+    <div style="background: #181a21; padding: 40px; border-radius: 4px;">
+        <h2 style="color: #ff5959;">Tem certeza?</h2>
+        <p>Você está prestes a remover o jogo <strong>{{ jogo.nome }}</strong> permanentemente.</p>
+        
+        <form method="post">
+            {% csrf_token %}
+            <div style="display: flex; gap: 10px; justify-content: center; margin-top: 30px;">
+                <a href="{% url 'dashboard_dev' %}" style="text-decoration: none; color: #afafaf; padding: 10px 20px;">Cancelar</a>
+                <button type="submit" style="background: #ff5959; border: none; color: white; padding: 10px 20px; border-radius: 3px; cursor: pointer; font-weight: bold;">
+                    Confirmar Exclusão
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

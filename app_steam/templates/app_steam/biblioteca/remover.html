@@ -1,0 +1,53 @@
+{% load static %}
+
+<head>
+    <link rel="stylesheet" href="{% static 'css/steam.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<div class="container biblioteca">
+
+    <div class="painel painel-delete">
+
+        <h1 class="titulo-delete">
+            <i class="bi bi-trash3"></i>
+            Deletar Jogo
+        </h1>
+
+        <p class="texto-delete">
+            Você tem certeza que deseja remover
+            <strong>{{ jogo.jogo.nome }}</strong>
+            da sua biblioteca? Esta ação é irreversível.
+        </p>
+
+        <div class="info-delete">
+            <strong>Data de Lançamento:</strong>
+            {{ jogo.jogo.data_lancamento|date:"d/m/Y" }}
+            <br>
+
+            <strong>Tamanho:</strong>
+            {{ jogo.jogo.tamanho_gb }} GB
+        </div>
+
+        <form action="{% url 'app_steam:biblioteca_remover' jogo.id %}" method="post">
+            {% csrf_token %}
+
+            <input type="hidden" name="jogo_id" value="{{ jogo.id }}">
+
+            <div class="acoes-delete">
+
+                <button type="submit" class="btn-confirmar-delete">
+                    Sim, deletar permanentemente
+                </button>
+
+                <a href="{% url 'app_steam:biblioteca_listar' %}" class="btn-cancelar">
+                    Cancelar
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

@@ -1,0 +1,135 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Steam - Loja</title>
+
+    <link rel="stylesheet" href="{% static 'css/steam.css' %}">
+</head>
+
+<body>
+
+    <div class="navbar">
+
+        <div class="logo">STEAM</div>
+
+        <div class="links">
+
+            <a href="/">LOJA</a>
+
+            {% if user.is_authenticated and user.usuario.tipo_usuario == 'DEV' %}
+                <a href="{% url 'dashboard_dev' %}">PAINEL DO DEV</a>
+            {% endif %}
+
+            <a href="{% url 'app_steam:biblioteca_listar' %}">BIBLIOTECA</a>
+
+            {% if user.is_authenticated %}
+
+                <a href="{% url 'perfil' %}">
+                    {{ user.username.upper }}
+                </a>
+
+                <form action="{% url 'logout' %}" method="post" class="form-inline">
+                    {% csrf_token %}
+
+                    <button type="submit" class="btn-logout">
+                        Sair
+                    </button>
+                </form>
+
+            {% else %}
+
+                <a href="{% url 'login' %}">
+                    Iniciar Sessão
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <div class="container busca-container">
+
+        <form method="get" action="{% url 'app_steam:home' %}" class="form-busca">
+
+            <input
+                type="text"
+                name="q"
+                value="{{ query }}"
+                placeholder="Buscar jogo pelo nome..."
+                class="input-busca">
+
+            <button type="submit" class="btn-busca">
+                Buscar
+            </button>
+
+            {% if query %}
+
+                <a href="{% url 'app_steam:home' %}" class="limpar">
+                    Limpar
+                </a>
+
+            {% endif %}
+
+        </form>
+
+    </div>
+
+    <div class="container loja-container">
+
+        <div class="jogos">
+
+            {% for jogo in jogos %}
+
+                <div class="card-jogo">
+
+                    <a href="{% url 'app_steam:detalhar_jogo' jogo.id %}">
+                        <img src="https://placehold.co/600x300" alt="{{ jogo.nome }}">
+                    </a>
+
+                    <div class="info">
+
+                        <div class="nome-jogo">
+                            {{ jogo.nome }}
+                        </div>
+
+                        <div class="genero">
+                            {{ jogo.genero }}
+                        </div>
+
+                        <div class="preco">
+                            R$ {{ jogo.preco }}
+                        </div>
+
+                        <form method="post" action="{% url 'app_steam:biblioteca_adicionar' jogo.id %}">
+                            {% csrf_token %}
+
+                            <button class="btn-comprar">
+                                Adicionar à Biblioteca
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <p class="sem-jogos">
+                    Nenhum jogo encontrado com esse nome.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

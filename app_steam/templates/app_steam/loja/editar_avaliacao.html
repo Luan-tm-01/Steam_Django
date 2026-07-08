@@ -1,0 +1,74 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Avaliação</title>
+
+    <link rel="stylesheet" href="{% static 'css/steam.css' %}">
+</head>
+
+<body class="pagina-centralizada">
+
+    <div class="container-edicao">
+
+        <h2 class="titulo-painel">
+            Editar Avaliação: {{ avaliacao.jogo.nome }}
+        </h2>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            <div class="campo-avaliacao">
+
+                <label class="label-avaliacao">
+                    Nota (1 a 5):
+                </label>
+
+                <input
+                    type="number"
+                    name="nota"
+                    min="1"
+                    max="5"
+                    value="{{ avaliacao.nota }}"
+                    required
+                    class="input-avaliacao">
+
+            </div>
+
+            <div class="campo-avaliacao">
+
+                <label class="label-avaliacao">
+                    Comentário:
+                </label>
+
+                <textarea
+                    name="comentario"
+                    rows="5"
+                    required
+                    class="input-avaliacao textarea-avaliacao">{{ avaliacao.comentario }}</textarea>
+
+            </div>
+
+            <div class="acoes-formulario">
+
+                <a href="{% url 'app_steam:detalhar_jogo' avaliacao.jogo.id %}" class="btn-cancelar">
+                    Cancelar
+                </a>
+
+                <button type="submit" class="btn-avaliar">
+                    Salvar Alterações
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

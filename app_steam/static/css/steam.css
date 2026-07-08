@@ -1,0 +1,671 @@
+body {
+    background: #1b2838;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+}
+
+.container {
+    width: 90%;
+    margin: auto;
+}
+
+.titulo {
+    margin: 30px 0;
+    font-size: 36px;
+}
+
+.navbar {
+    background: #171a21;
+    padding: 15px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.links a {
+    color: #b8b6b4;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.links a:hover {
+    color: white;
+}
+
+.jogos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.card-jogo {
+    background: #16202d;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(0, 0, 0, .3);
+    transition: .2s;
+}
+
+.card-jogo:hover {
+    transform: scale(1.03);
+}
+
+.card-jogo img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.info {
+    padding: 15px;
+}
+
+.nome-jogo {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.genero {
+    color: #8f98a0;
+    margin-bottom: 10px;
+}
+
+.preco {
+    color: #beee11;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.btn-comprar {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    background: linear-gradient(to bottom, #8bc53f, #5c7e10);
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn-comprar:hover {
+    filter: brightness(1.1);
+}
+
+.avaliacao-acoes {
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px solid #2a475e;
+    text-align: right;
+}
+
+.btn-acao-pequeno {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.btn-editar {
+    background: #2a475e;
+    color: white;
+    margin-right: 5px;
+}
+
+.btn-editar:hover {
+    background: #66c0f4;
+    color: black;
+}
+
+.btn-deletar {
+    background: transparent;
+    color: #ff5959;
+    border: 1px solid #ff5959;
+}
+
+.btn-deletar:hover {
+    background: #ff5959;
+    color: white;
+}
+
+.table-steam {
+    width: 100%;
+    border-collapse: collapse;
+    background: #181a21;
+    color: #c7d5e0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.table-steam th {
+    padding: 15px;
+    background: #2a475e;
+    color: white;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.table-steam td {
+    padding: 15px;
+    border-bottom: 1px solid #20222a;
+}
+
+.table-steam tr:hover {
+    background: #20222a;
+}
+
+.btn-action {
+    color: #66c0f4;
+    font-size: 18px;
+    margin-right: 15px;
+    text-decoration: none;
+}
+
+.btn-action.delete {
+    color: #ff5959;
+}
+
+.btn-action:hover {
+    color: white;
+}
+
+.biblioteca {
+    padding: 40px;
+}
+
+.painel {
+    background: #181a21;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.titulo-painel {
+    margin-bottom: 20px;
+    color: #66c0f4;
+}
+
+.filtros {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding: 15px;
+    background: #20222a;
+    border-radius: 6px;
+}
+
+.input-filtro {
+    padding: 8px;
+    border: 1px solid #2a475e;
+    border-radius: 4px;
+    background: #181a21;
+    color: white;
+}
+
+.btn-filtrar {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 4px;
+    background: #66c0f4;
+    color: #181a21;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.limpar {
+    color: #ff5959;
+    text-decoration: none;
+}
+
+.acoes {
+    display: flex;
+    gap: 15px;
+}
+
+.sem-jogos {
+    color: #afafaf;
+}
+
+.btn-logout {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font: inherit;
+}
+
+.btn-logout:hover,
+.limpar:hover {
+    text-decoration: underline;
+}
+
+.painel-delete {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 30px;
+    border: 1px solid #ff5959;
+}
+
+.titulo-delete {
+    color: #ff5959;
+    margin-bottom: 20px;
+}
+
+.texto-delete {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.info-delete {
+    background: #20222a;
+    padding: 15px;
+    border-radius: 4px;
+    margin-bottom: 25px;
+}
+
+.acoes-delete {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.btn-confirmar-delete {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 4px;
+    background: #ff5959;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-confirmar-delete:hover {
+    filter: brightness(1.1);
+}
+
+.btn-cancelar {
+    padding: 10px;
+    color: #c7d5e0;
+    text-decoration: none;
+}
+
+.btn-cancelar:hover {
+    text-decoration: underline;
+}
+
+.cabecalho-dashboard {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.acoes-dashboard {
+    margin-bottom: 20px;
+}
+
+.btn-adicionar {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #5c7e10;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.btn-adicionar:hover {
+    filter: brightness(1.1);
+}
+
+.btn-sair {
+    padding: 10px 20px;
+    background: #ff5959;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-sair:hover {
+    filter: brightness(1.1);
+}
+
+.form-inline {
+    display: inline;
+}
+
+.btn-remover-link {
+    background: none;
+    border: none;
+    color: #ff5959;
+    cursor: pointer;
+    font: inherit;
+}
+
+.btn-remover-link:hover {
+    text-decoration: underline;
+}
+
+.avaliacao-item {
+    padding: 15px 0;
+    border-bottom: 1px solid #2a475e;
+}
+
+.comentario {
+    color: #afafaf;
+}
+
+.form-avaliacao {
+    margin-top: 5px;
+}
+
+.btn-remover-avaliacao {
+    background: none;
+    border: none;
+    color: #ff5959;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.btn-remover-avaliacao:hover {
+    text-decoration: underline;
+}
+
+.form-container {
+    max-width: 600px;
+}
+
+.pagina-centralizada {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container-edicao {
+    width: 100%;
+    max-width: 500px;
+    padding: 40px;
+    background: #181a21;
+    border-radius: 4px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, .5);
+}
+
+.campo-avaliacao {
+    margin-bottom: 20px;
+}
+
+.label-avaliacao {
+    display: block;
+    margin-bottom: 5px;
+    color: #8f98a0;
+    font-weight: bold;
+}
+
+.input-avaliacao {
+    width: 100%;
+    padding: 10px;
+    background: #32353c;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    box-sizing: border-box;
+}
+
+.textarea-avaliacao {
+    resize: vertical;
+}
+
+.acoes-formulario {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.btn-avaliar {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 3px;
+    background: linear-gradient(to right, #06bfff, #2ab0ff);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-avaliar:hover {
+    filter: brightness(1.1);
+}
+
+.busca-container {
+    padding: 20px 40px;
+    text-align: right;
+}
+
+.loja-container {
+    padding: 0 40px 40px;
+}
+
+.form-busca {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.input-busca {
+    padding: 8px;
+    border: none;
+    border-radius: 4px;
+}
+
+.btn-busca {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-busca:hover {
+    filter: brightness(0.95);
+}
+
+/* Login */
+
+.login-container {
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.login-titulo {
+    margin: 0 0 20px;
+    font-size: 32px;
+    font-weight: normal;
+    letter-spacing: 1px;
+}
+
+.login-card {
+    display: flex;
+    flex-direction: column;
+    padding: 40px;
+    background: #181a21;
+    border-radius: 4px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, .5);
+}
+
+.label-login {
+    display: block;
+    margin-bottom: 8px;
+    color: #249cf4;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: .5px;
+}
+
+.label-login.senha {
+    color: #afafaf;
+}
+
+.input-login {
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 3px;
+    background: #32353c;
+    color: white;
+    font-size: 16px;
+}
+
+.input-login:focus {
+    outline: 1px solid #249cf4;
+}
+
+.btn-login {
+    width: 100%;
+    margin: 10px 0 30px;
+    padding: 12px;
+    border: none;
+    border-radius: 3px;
+    background: linear-gradient(to right, #06bfff, #2ab0ff);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-login:hover {
+    filter: brightness(1.1);
+}
+
+.link-login {
+    color: #afafaf;
+    text-align: center;
+    font-size: 13px;
+    text-decoration: underline;
+}
+
+.link-login:hover {
+    color: white;
+}
+
+/* Perfil */
+
+.perfil-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    padding: 20px;
+}
+
+.perfil-card {
+    width: 100%;
+    max-width: 500px;
+    background: #181a21;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, .5);
+}
+
+.perfil-header {
+    padding: 20px;
+    text-align: center;
+    background: linear-gradient(to right, #1b2838, #2a475e);
+    border-bottom: 2px solid #66c0f4;
+}
+
+.perfil-header h2 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: normal;
+}
+
+.perfil-body {
+    padding: 30px;
+    text-align: center;
+}
+
+.avatar-placeholder img {
+    width: 120px;
+    height: 120px;
+    margin-bottom: 15px;
+    border: 3px solid #2a475e;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.perfil-usuario {
+    margin-top: 0;
+    color: #66c0f4;
+    font-size: 20px;
+    letter-spacing: 1px;
+}
+
+.perfil-divisor {
+    margin: 25px 0;
+    border: none;
+    border-top: 1px solid #2a475e;
+}
+
+.perfil-info {
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.info-linha {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+}
+
+.info-label {
+    color: #8f98a0;
+    font-weight: bold;
+}
+
+.perfil-acoes {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.btn-perfil {
+    padding: 10px 20px;
+    border: 1px solid;
+    border-radius: 3px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.btn-logout-perfil {
+    color: #ff5959;
+    border-color: #ff5959;
+}
+
+.btn-logout-perfil:hover {
+    background: #ff5959;
+    color: white;
+}
+
+.btn-senha {
+    color: #8f98a0;
+    border-color: #8f98a0;
+}
+
+.btn-senha:hover {
+    background: #8f98a0;
+    color: white;
+}

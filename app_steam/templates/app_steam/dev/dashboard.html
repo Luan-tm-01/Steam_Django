@@ -1,0 +1,134 @@
+{% load static %}
+
+<head>
+    <link rel="stylesheet" href="{% static 'css/steam.css' %}">
+</head>
+
+<div class="container biblioteca">
+
+    <div class="cabecalho-dashboard">
+        <h1>Bem-vindo, {{ user.username }}</h1>
+
+        <form action="{% url 'logout' %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn-sair">
+                SAIR
+            </button>
+        </form>
+    </div>
+
+    <div class="painel">
+
+        <div class="acoes-dashboard">
+            <a href="{% url 'app_steam:adicionar_jogo' %}" class="btn-adicionar">
+                + Adicionar Novo Jogo
+            </a>
+        </div>
+
+        <h3 class="titulo-painel">
+            Meus Jogos
+        </h3>
+
+        <table class="table-steam">
+
+            <thead>
+                <tr>
+                    <th>Jogo</th>
+                    <th>Donos</th>
+                    <th>Lucro</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for jogo in dados_jogos %}
+
+                <tr>
+
+                    <td>{{ jogo.nome }}</td>
+
+                    <td>{{ jogo.num_donos }}</td>
+
+                    <td>R$ {{ jogo.lucro_total|default:"0.00"|floatformat:2 }}</td>
+
+                    <td>
+
+                        <a href="{% url 'app_steam:editar_jogo' jogo.id %}" class="btn-action">
+                            Editar
+                        </a>
+
+                        <form action="{% url 'app_steam:deletar_jogo' jogo.id %}" method="post" class="form-inline">
+                            {% csrf_token %}
+
+                            <button
+                                type="submit"
+                                class="btn-remover-link"
+                                onclick="return confirm('Tem certeza que deseja excluir este JOGO?')">
+
+                                Remover
+
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="painel">
+
+        <h3 class="titulo-painel">
+            Avaliações dos meus Jogos
+        </h3>
+
+        {% for av in minhas_avaliacoes %}
+
+        <div class="avaliacao-item">
+
+            <strong>{{ av.jogo.nome }}</strong>
+            (Nota: {{ av.nota }})
+
+            <p class="comentario">
+                "{{ av.comentario }}"
+            </p>
+
+            <small>
+                Por: {{ av.usuario.username }}
+            </small>
+
+            <form action="{% url 'app_steam:deletar_avaliacao' av.id %}" method="post" class="form-avaliacao">
+                {% csrf_token %}
+
+                <button
+                    type="submit"
+                    class="btn-remover-avaliacao"
+                    onclick="return confirm('Excluir esta avaliação?')">
+
+                    Remover Avaliação
+
+                </button>
+
+            </form>
+
+        </div>
+
+        {% empty %}
+
+        <p>
+            Nenhuma avaliação recebida ainda.
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+</div>

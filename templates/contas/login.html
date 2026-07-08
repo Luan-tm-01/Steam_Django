@@ -1,0 +1,72 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Entrar - Steam</title>
+
+    <link rel="stylesheet" href="{% static 'css/steam.css' %}">
+</head>
+
+<body class="pagina-centralizada">
+
+    <div class="login-container">
+
+        <h1 class="login-titulo">
+            Entrar
+        </h1>
+
+        <div class="login-card">
+
+            <form method="post">
+
+                {% csrf_token %}
+
+                <div class="campo">
+
+                    <label class="label-login">
+                        FAÇA LOGIN COM O NOME DA CONTA
+                    </label>
+
+                    <input
+                        type="text"
+                        name="username"
+                        class="input-login"
+                        required
+                        autofocus>
+
+                </div>
+
+                <div class="campo">
+
+                    <label class="label-login senha">
+                        SENHA
+                    </label>
+
+                    <input
+                        type="password"
+                        name="password"
+                        class="input-login"
+                        required>
+
+                </div>
+
+                <button type="submit" class="btn-login">
+                    Entrar
+                </button>
+
+            </form>
+
+            <a href="{% url 'password_reset' %}" class="link-login">
+                Esqueci minha senha
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

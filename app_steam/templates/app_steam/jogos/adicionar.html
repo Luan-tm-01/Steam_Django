@@ -1,0 +1,25 @@
+{% load static %}
+
+<head>
+    <link rel="stylesheet" href="{% static 'css/steam.css' %}">
+</head>
+
+<div class="container biblioteca form-container">
+
+    <h2 class="titulo-painel">
+        Adicionar Novo Jogo
+    </h2>
+
+    <form method="post" class="painel">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn-filtrar">
+            Criar Jogo
+        </button>
+
+    </form>
+
+</div>
